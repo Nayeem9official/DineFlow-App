@@ -1,0 +1,6 @@
+{
+  "name": "DineFlow",
+  "description": "Unified restaurant and cafe management platform with live kitchen display, floor management, POS ordering, QR digital menu, and analytics by NYM TECH.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
