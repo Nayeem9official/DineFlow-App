@@ -309,16 +309,60 @@ export function OverviewView({
           </button>
         </div>
 
-        <div className="overflow-x-auto">
+        {/* Mobile list layout (prevents horizontal clipping on narrow screens) */}
+        <div className="md:hidden divide-y divide-[var(--df-border)]">
+          {recentOrders.map((order) => (
+            <button
+              key={order.id}
+              type="button"
+              onClick={() => onSelectOrder(order)}
+              className="w-full px-4 py-3.5 text-left hover:bg-[var(--df-surface-2)]/60 active:bg-[var(--df-surface-2)] transition-colors flex flex-col gap-2"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-semibold text-[var(--df-accent)]">
+                  #{order.orderNumber}
+                </span>
+                <OrderStatusText status={order.status} />
+              </div>
+
+              <div className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-7 h-7 rounded-full bg-[var(--df-surface-2)] text-[var(--df-text)] text-[10px] font-bold flex items-center justify-center shrink-0">
+                    {getInitials(order.customerName)}
+                  </span>
+                  <span className="font-medium text-sm text-[var(--df-text)] truncate">
+                    {order.customerName}
+                  </span>
+                </div>
+                <span className="font-mono tabular-nums text-sm font-semibold text-[var(--df-text)] shrink-0">
+                  {formatMoney(order.total, settings.currencySymbol)}
+                </span>
+              </div>
+
+              <div className="flex items-center justify-between gap-2 text-xs text-[var(--df-muted)] pl-9">
+                <span className="truncate">
+                  {order.orderType}
+                  {order.tableNumber ? ` · ${order.tableNumber}` : ''}
+                </span>
+                <span className="font-mono tabular-nums shrink-0">
+                  {formatShortTime(order.createdAt)}
+                </span>
+              </div>
+            </button>
+          ))}
+        </div>
+
+        {/* Tablet & Desktop full table */}
+        <div className="hidden md:block overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
               <tr className="border-b border-[var(--df-border)] text-left text-xs text-[var(--df-muted)]">
-                <th className="py-3 px-5 font-medium">Order</th>
-                <th className="py-3 px-4 font-medium">Customer</th>
-                <th className="py-3 px-4 font-medium">Type</th>
-                <th className="py-3 px-4 font-medium">Time</th>
-                <th className="py-3 px-4 font-medium text-right">Amount</th>
-                <th className="py-3 px-5 font-medium text-right">Status</th>
+                <th className="py-3 px-4 lg:px-5 font-medium">Order</th>
+                <th className="py-3 px-3 lg:px-4 font-medium">Customer</th>
+                <th className="py-3 px-3 lg:px-4 font-medium">Type</th>
+                <th className="py-3 px-3 lg:px-4 font-medium">Time</th>
+                <th className="py-3 px-3 lg:px-4 font-medium text-right">Amount</th>
+                <th className="py-3 px-4 lg:px-5 font-medium text-right">Status</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[var(--df-border)]">
@@ -328,10 +372,10 @@ export function OverviewView({
                   onClick={() => onSelectOrder(order)}
                   className="hover:bg-[var(--df-surface-2)]/60 cursor-pointer transition-colors"
                 >
-                  <td className="py-3 px-5 font-mono text-xs font-semibold text-[var(--df-accent)] whitespace-nowrap">
+                  <td className="py-3 px-4 lg:px-5 font-mono text-xs font-semibold text-[var(--df-accent)] whitespace-nowrap">
                     #{order.orderNumber}
                   </td>
-                  <td className="py-3 px-4 whitespace-nowrap">
+                  <td className="py-3 px-3 lg:px-4 whitespace-nowrap">
                     <div className="flex items-center gap-2.5">
                       <span className="w-7 h-7 rounded-full bg-[var(--df-surface-2)] text-[var(--df-text)] text-[10px] font-bold flex items-center justify-center shrink-0">
                         {getInitials(order.customerName)}
@@ -339,17 +383,17 @@ export function OverviewView({
                       <span className="font-medium text-[var(--df-text)]">{order.customerName}</span>
                     </div>
                   </td>
-                  <td className="py-3 px-4 text-xs text-[var(--df-muted)] whitespace-nowrap">
+                  <td className="py-3 px-3 lg:px-4 text-xs text-[var(--df-muted)] whitespace-nowrap">
                     {order.orderType}
                     {order.tableNumber ? ` · ${order.tableNumber}` : ''}
                   </td>
-                  <td className="py-3 px-4 text-xs font-mono tabular-nums text-[var(--df-muted)] whitespace-nowrap">
+                  <td className="py-3 px-3 lg:px-4 text-xs font-mono tabular-nums text-[var(--df-muted)] whitespace-nowrap">
                     {formatShortTime(order.createdAt)}
                   </td>
-                  <td className="py-3 px-4 text-right font-mono tabular-nums font-semibold text-[var(--df-text)] whitespace-nowrap">
+                  <td className="py-3 px-3 lg:px-4 text-right font-mono tabular-nums font-semibold text-[var(--df-text)] whitespace-nowrap">
                     {formatMoney(order.total, settings.currencySymbol)}
                   </td>
-                  <td className="py-3 px-5 text-right whitespace-nowrap">
+                  <td className="py-3 px-4 lg:px-5 text-right whitespace-nowrap">
                     <OrderStatusText status={order.status} />
                   </td>
                 </tr>

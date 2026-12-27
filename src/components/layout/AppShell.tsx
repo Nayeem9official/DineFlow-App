@@ -29,6 +29,8 @@ interface AppShellProps {
   onOpenNewOrder: () => void;
   onOpenStaffSwitch: () => void;
   onOpenCustomerPreview: () => void;
+  onOpenContactDemo: () => void;
+  onOpenLegal: (tab: 'privacy' | 'terms') => void;
   children: ReactNode;
 }
 
@@ -74,6 +76,8 @@ export function AppShell({
   onOpenNewOrder,
   onOpenStaffSwitch,
   onOpenCustomerPreview,
+  onOpenContactDemo,
+  onOpenLegal,
   children,
 }: AppShellProps) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
@@ -275,6 +279,46 @@ export function AppShell({
         <main className="flex-1 w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 lg:py-8">
           {children}
         </main>
+
+        <footer className="w-full bg-[var(--df-sidebar)] border-t border-[var(--df-border)] mt-auto">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-3.5">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3">
+              <div className="text-xs text-[var(--df-muted)]">
+                <span className="font-display font-bold text-[var(--df-text)]">DineFlow</span>
+                {' '}by{' '}
+                <span className="font-semibold text-[var(--df-accent)]">NYM TECH</span>
+              </div>
+              <button
+                type="button"
+                onClick={onOpenContactDemo}
+                className="text-xs font-semibold text-[var(--df-accent)] hover:text-[var(--df-accent-hover)] transition-colors whitespace-nowrap"
+              >
+                Contact NYM TECH Demo Team
+              </button>
+            </div>
+
+            <div className="pt-3.5 border-t border-[var(--df-border)] flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-[var(--df-muted)]">
+              <span>© 2026 NYM TECH. All rights reserved.</span>
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal('privacy')}
+                  className="hover:text-[var(--df-text)] transition-colors whitespace-nowrap"
+                >
+                  Privacy Policy
+                </button>
+                <span aria-hidden="true" className="text-[var(--df-border)]">·</span>
+                <button
+                  type="button"
+                  onClick={() => onOpenLegal('terms')}
+                  className="hover:text-[var(--df-text)] transition-colors whitespace-nowrap"
+                >
+                  Terms of Service
+                </button>
+              </div>
+            </div>
+          </div>
+        </footer>
       </div>
     </div>
   );

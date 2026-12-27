@@ -15,6 +15,8 @@ import { SettingsView } from './components/views/SettingsView';
 import { OrderBuilderModal } from './components/modals/OrderBuilderModal';
 import { OrderDetailDrawer } from './components/modals/OrderDetailDrawer';
 import { StaffSwitchModal } from './components/modals/StaffSwitchModal';
+import { ContactDemoModal } from './components/modals/ContactDemoModal';
+import { LegalInfoModal, LegalTab } from './components/modals/LegalInfoModal';
 import { ToastStack } from './components/ui/Toast';
 
 function getInitialRoute(): { view: AppView; table: string } {
@@ -37,6 +39,8 @@ export default function App() {
   const [orderModalTable, setOrderModalTable] = useState('');
   const [selectedOrderId, setSelectedOrderId] = useState<string | null>(null);
   const [staffModalOpen, setStaffModalOpen] = useState(false);
+  const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
 
   const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
@@ -120,6 +124,8 @@ export default function App() {
         onOpenNewOrder={() => handleOpenNewOrder('')}
         onOpenStaffSwitch={() => setStaffModalOpen(true)}
         onOpenCustomerPreview={() => handleOpenCustomerMenu('')}
+        onOpenContactDemo={() => setContactModalOpen(true)}
+        onOpenLegal={(tab) => setLegalTab(tab)}
       >
         {activeView === 'overview' && (
           <OverviewView
@@ -309,6 +315,19 @@ export default function App() {
           if (found) notify(`Active staff: ${found.name} (${found.role}).`);
         }}
         onClose={() => setStaffModalOpen(false)}
+      />
+
+      <ContactDemoModal
+        open={contactModalOpen}
+        onClose={() => setContactModalOpen(false)}
+        onNotify={notify}
+      />
+
+      <LegalInfoModal
+        open={legalTab !== null}
+        activeTab={legalTab ?? 'privacy'}
+        onTabChange={(tab) => setLegalTab(tab)}
+        onClose={() => setLegalTab(null)}
       />
 
       <ToastStack toasts={toasts} onDismiss={dismissToast} />
